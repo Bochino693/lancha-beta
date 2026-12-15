@@ -2,7 +2,7 @@
 
 Jogo 3D infantil da **Lazer & Sport** para TV Box (GPU Mali-450) em máquina de ficha, feito em **Godot 3.6 / GLES2**.
 
-Lancha turbo pelo rio: passe entre as boias, pule os troncos e voe nas ondas sem perder as 3 vidas.
+Lancha turbo pelo rio: passe entre as boias, pule os troncos e voe nas ondas no tempo da fase.
 
 - **Controle**: só a direção (volante / guidão / manche) e **um botão**.
 - **O botão**: **Pular** (passa por cima de troncos e pedras).
@@ -56,6 +56,8 @@ Em caixas com a tela inicial "Android TV", um APK comum pode não aparecer na fi
 - Direção: volante/joystick USB (eixo 0), setas ou A/D, D-pad do controle remoto, ou dedo/mouse. O veículo acelera sozinho.
 - O botão: Enter/Espaço/OK do controle, teclas X, Z, Ctrl, Shift (`TECLAS_BOTAO`) ou os botões 0, 1, 2, 3, 5, 7 do joystick (`JOY_BOTAO`).
 - A tela não mostra instrução do botão. Se quiser mostrar, mude `MOSTRAR_DICA_BOTAO` para `true`.
+- **Não existe vida nem derrota.** Quando bate, o veículo só fica meio transparente e piscando por um instante (um susto) e perde ritmo; nenhum ponto é tirado. A fase é só **pontos + tempo**.
+- Cada fase dura `TEMPO_FASE` segundos (50) e o relógio aparece na tela. A pista é montada no tamanho certo para esse tempo; se aumentar muito, a fase demora mais para carregar.
 
 ## Ajustes (topo do script)
 | Constante | O que faz |
