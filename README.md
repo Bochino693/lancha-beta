@@ -10,10 +10,10 @@ Lancha turbo pelo rio: passe entre as boias, pule os troncos e voe nas ondas.
 - **5 mundos**: Selva, Veneza, Vikings, Antártida, Vagalumes (noite).
 - **Portais de boias**: vários seguidos aumentam o prêmio (combo até +5).
 - **Ondas vivas**: a onda cresce, empurra e quebra; a lancha sobe pela face e decola na crista com pirueta ou giro 360 ("+3"), mesmo se pular antes dela. Baús de tesouro (+5).
-- **Obstáculos**: tronco, pedra e flecha fazem perder velocidade, deixam a lancha meio transparente e cada um tem o seu som.
+- **Obstáculos**: tronco e pedra fazem perder velocidade, deixam a lancha meio transparente e cada um tem o seu som.
 - **Efeitos próprios**: bolhas e gotas de água.
 - **Festa no final**: golfinhos saltando (pinguins na Antártida) e jatos de água cruzando.
-- **Vikings**: as torres de vigia atiram flechas de fogo na direção da lancha (desvie!). **Antártida**: pinguins, focas e leões-marinhos se mexendo.
+- **Vikings**: as torres de vigia atiram flechas de fogo na direção da lancha; a que acerta **crava no casco** com um "toc" bem claro, fica vibrando, vai junto com o barco e some (só o susto, sem perder nada). **Antártida**: pinguins, focas e leões-marinhos se mexendo.
 - Pilotos com roupa de pirata (menino e menina).
 - **Corrente dos Vikings**: de vez em quando a **corrente de ferro sobe** entre as duas torres (como em Paris contra os vikings): é preciso **pular**. **Bandeiras piratas** só nos navios piratas, algumas com o dardo da Lazer & Sport no lugar da caveira.
 - **Coleta caprichada**: a moeda brilha, dá um estouro colorido próprio do jogo e **voa até o placar**; 5 seguidas = **SEQUÊNCIA! +2**.
@@ -28,7 +28,7 @@ Lancha turbo pelo rio: passe entre as boias, pule os troncos e voe nas ondas.
 4. Escolha da **lancha**: as miniaturas de todos ficam lado a lado, o volante passa de uma para outra e o botão confirma (o modelo grande gira na vitrine).
 5. Escolha do **cenário**: a tela mostra a foto grande do cenário, com zoom lento, o nome, uma frase e o som daquele lugar.
 6. Partida de **3 minutos** (muda nas configurações), sem vidas: só pontos e tempo. Bater só deixa o veículo meio transparente por um instante.
-7. **Festa de chegada** própria do jogo e depois o resultado com estrelas. No modo livre o volante escolhe *Menu / De novo / Próxima* e o botão confirma; no modo ficha volta sozinho para o menu. Se ninguém apertar nada, depois de 15 s o jogo volta para a **vitrine**.
+7. **Festa de chegada** própria do jogo e depois o resultado com estrelas. O volante escolhe *Menu / De novo / Próxima* (no modo ficha: *Sair / De novo / Próxima*) e o botão confirma. **No modo ficha, De novo e Próxima pedem uma ficha nova** (aparece "Insira a ficha para jogar!"; colocou a ficha, o botão já fica em Próxima). Se ninguém apertar nada, aparece "Voltando ao início em N" e depois de 15 s o jogo volta para a **vitrine**.
 
 Se a criança não apertar nada, cada escolha confirma sozinha em `TEMPO_ESCOLHA` segundos (10).
 
