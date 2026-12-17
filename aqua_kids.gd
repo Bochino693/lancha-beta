@@ -152,7 +152,7 @@ func _prop_defs() -> Array:
 		1:
 			return [["fan", Vector3(0, 1.9, 2.05), Vector3(0, 0, 1), 1.0]]
 		4:
-			return [["paddle", Vector3(0, 0.45, 2.15), Vector3(1, 0, 0), -0.25]]
+			return [["paddle", Vector3(0, 0.45, 2.2), Vector3(1, 0, 0), -0.25]]
 	return []
 
 
@@ -163,13 +163,13 @@ func m_fan() -> void:
 	_cyl(0.18, 0.18, 0.2, Vector3(), Color(1.0, 0.85, 0.2), Vector3(90, 0, 0), 10)
 
 
-func m_paddle() -> void:
+func m_paddle() -> void:      # raio 0,49 m e largura 1,0 m: cabe no vao do Pedalinho com folga
 	for k in 6:
 		var a: float = k * TAU / 6.0
-		_box(Vector3(1.1, 0.08, 0.36), Vector3(0, sin(a) * 0.42, cos(a) * 0.42), Color(1.0, 0.55, 0.15), Vector3(-a / DEG, 0, 0))
-	_cyl(0.12, 0.12, 1.2, Vector3(), B_METAL, Vector3(0, 0, 90), 8)
+		_box(Vector3(0.9, 0.07, 0.3), Vector3(0, sin(a) * 0.34, cos(a) * 0.34), Color(1.0, 0.55, 0.15), Vector3(-a / DEG, 0, 0))
+	_cyl(0.1, 0.1, 1.34, Vector3(), B_METAL, Vector3(0, 0, 90), 8)      # eixo entra nos flutuadores
 	for sx in [-1.0, 1.0]:
-		_cyl(0.5, 0.5, 0.05, Vector3(sx * 0.58, 0, 0), B_W, Vector3(0, 0, 90), 14)
+		_cyl(0.42, 0.42, 0.05, Vector3(sx * 0.47, 0, 0), B_W, Vector3(0, 0, 90), 14)
 
 
 # cilindro entre dois pontos
@@ -336,8 +336,24 @@ func _boat_pato(c: Color) -> void:
 	var orange := Color(1.0, 0.55, 0.15)
 	var bow := Color(0.95, 0.25, 0.35)
 	_loft([[-1.75, 0.62, 0.2, 0.2, 0.3], [-1.3, 0.56, 0.85, 0.42, 0.52, 2.2, 2.0], [-0.2, 0.55, 1.15, 0.46, 0.55, 2.5, 2.0],
-			[1.0, 0.6, 1.1, 0.45, 0.55, 2.5, 2.0], [1.85, 0.82, 0.72, 0.42, 0.5, 2.2, 2.0], [2.35, 1.2, 0.2, 0.2, 0.2]], c,
-			Vector3(), Vector3(), 24, [[0.12, B_W]])
+			[1.0, 0.6, 1.1, 0.45, 0.55, 2.5, 2.0], [1.42, 0.64, 0.98, 0.43, 0.52, 2.5, 2.0], [1.58, 0.68, 0.62, 0.3, 0.36, 2.2, 2.0],
+			[1.62, 0.7, 0.12, 0.08, 0.1]], c, Vector3(), Vector3(), 24, [[0.12, B_W]])
+	# vao da roda de pas: dois flutuadores dos lados (a roda gira entre eles) e para-lamas em arco por cima
+	for sx in [-1.0, 1.0]:
+		_loft([[0.85, 0.6, 0.2, 0.36, 0.48, 2.2, 2.0], [1.4, 0.6, 0.24, 0.4, 0.5, 2.4, 2.0], [2.3, 0.64, 0.24, 0.38, 0.46, 2.4, 2.0],
+				[2.75, 0.78, 0.18, 0.28, 0.3, 2.2, 2.0], [2.95, 0.95, 0.05, 0.05, 0.05]], c, Vector3(sx * 0.86, 0, 0), Vector3(), 14, [[0.12, B_W]])
+		_ell(Vector3(0.04, 0.13, 0.13), Vector3(sx * 1.1, 0.45, 2.2), B_METAL, 10, 6)      # cubo do eixo por fora
+	for k in 10:      # arco de 182 a 80 graus em volta do eixo (frente e topo); atras fica aberto para ver a roda girar
+		var a: float = deg2rad(182.0 - (k + 0.5) * 10.2)
+		_box(Vector3(1.28, 0.112, 0.05), Vector3(0, 0.45 + sin(a) * 0.6, 2.2 + cos(a) * 0.6), c.lightened(0.15), Vector3(-rad2deg(a), 0, 0))
+	for sx in [-1.0, 1.0]:      # friso laranja nas duas bordas do para-lamas
+		var rim := []
+		for k in 7:
+			var a: float = deg2rad(182.0 - k * 17.0)
+			rim.append(Vector3(sx * 0.64, 0.45 + sin(a) * 0.61, 2.2 + cos(a) * 0.61))
+		_tube(rim, 0.035, orange, 6)
+	# rabinho de pato saindo de cima do para-lamas (por fora do giro da roda)
+	_tube([Vector3(0, 1.12, 2.08), Vector3(0, 1.3, 2.28), Vector3(0, 1.5, 2.36)], [0.11, 0.08, 0.03], c, 10)
 	# assento azul no meio do corpo
 	_loft([[0.05, 1.0, 0.62, 0.1, 0.05, 4, 4], [0.95, 1.0, 0.64, 0.12, 0.05, 4, 4]], Color(0.25, 0.6, 0.95), Vector3(), Vector3(), 14)
 	_loft([[-0.1, 0.0, 0.6, 0.08, 0.06, 4, 4], [0.12, 0.0, 0.62, 0.09, 0.06, 4, 4]], Color(0.25, 0.6, 0.95), Vector3(0, 1.42, 1.15), Vector3(-75, 0, 0), 14)
@@ -357,7 +373,6 @@ func _boat_pato(c: Color) -> void:
 				c.darkened(0.08), Vector3(sx * 1.12, 0.78, 0.35), Vector3(0, 0, -sx * 14), 12)
 		for k in 3:
 			_tube([Vector3(sx * 1.2, 0.85 + k * 0.1, 0.55), Vector3(sx * 1.22, 0.95 + k * 0.12, 1.0 + k * 0.08)], 0.04, c.lightened(0.25), 6)
-		_tube([Vector3(sx * 0.62, 0.45, 2.15), Vector3(sx * 0.7, 0.9, 1.7)], 0.06, c.darkened(0.1), 6)
 	# topete e laco no pescoco
 	for k in 3:
 		_tube([Vector3((k - 1) * 0.08, 2.85, -1.82), Vector3((k - 1) * 0.16, 3.1, -1.76 + k * 0.05)], [0.07, 0.03], c, 6)
